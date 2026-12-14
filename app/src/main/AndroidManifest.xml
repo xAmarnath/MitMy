@@ -1,0 +1,24 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.iqoo.capture" android:versionCode="16" android:versionName="0.8.7" android:forceQueryable="true">
+ <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35"/>
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+ <!-- Resolve the packages of VPN socket owners, including background-only apps. -->
+ <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+ <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+ <queries><intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent></queries>
+ <application android:label="MITMy" android:theme="@style/AppTheme" android:icon="@mipmap/ic_launcher" android:allowBackup="false" android:usesCleartextTraffic="true" android:extractNativeLibs="true" android:supportsRtl="true">
+  <meta-data android:name="xposedmodule" android:value="true"/>
+  <meta-data android:name="xposeddescription" android:value="Scoped Android 17 CT compatibility for MITMy's CA during capture"/>
+  <meta-data android:name="xposedminversion" android:value="82"/>
+  <provider android:name=".CtPolicyProvider" android:authorities="dev.iqoo.capture.ct" android:exported="true" android:grantUriPermissions="true" android:forceUriPermissions="true"/>
+  <activity android:name=".ExcludedAppsActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
+  <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+  <service android:name=".CaptureService" android:permission="android.permission.BIND_VPN_SERVICE" android:exported="false" android:foregroundServiceType="specialUse">
+   <intent-filter><action android:name="android.net.VpnService"/></intent-filter>
+   <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-started local VPN traffic inspection"/>
+  </service>
+  <provider android:name=".ExportProvider" android:authorities="dev.iqoo.capture.exports" android:exported="false" android:grantUriPermissions="true"/>
+ </application>
+</manifest>

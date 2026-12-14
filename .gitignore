@@ -1,0 +1,10 @@
+build/
+test-artifacts/
+*.log
+*.p12
+*.jks
+*.keystore
+*.apk
+*.apk.idsig
+__pycache__/
+engine/engine.exe
